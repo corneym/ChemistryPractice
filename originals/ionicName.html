@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en" xml:lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+    <meta charset="UTF-8">
+    <title>Chemistry Ionic Naming Practice</title>
+	<!-- 
+	Author:  Malcolm Corney
+	Date:  14/3/2021
+	Version 0.4
+	Changelog:
+	0.4 - included check for enabled/disabled Javascript
+	-->
+</head>
+<noscript>
+    For full functionality of this site it is necessary to enable JavaScript.
+    Here are the <a href="https://www.enable-javascript.com/">
+    instructions how to enable JavaScript in your web browser</a>.
+</noscript>
+<body onload="questionGen()">
+
+<h2>Chemistry Ionic Naming Practice</h2>
+<strong>Instructions</strong>
+<ul>
+<li>Compound names must be given in lower case</li>
+<li>The answers are case sensitive e.g. use Na instead of na and sodium instead of Sodium</li>
+<li>Transition metal ions must use upper case Roman numerals in brackets e.g. iron (II) chloride</li>
+</ul>
+</br></br>
+<strong>Question</strong>
+<div><span id="questionHolder"></span></div>
+<div><p><input id="answerBox" placeholder="your answer..." type="text" value=""/></p></div>
+<div><input id="checkButton" onclick="checkAnswer()" type="button" value="Check" /></p></div>
+<div id="feedback"></div>
+<div id="progress"></div>
+<div><p><input id="nextButton" onclick="nextQuestion()" type="button" value="Next Question" /></p></div>
+<br><hr>
+</body>
+<footer>
+<em>
+<p>Ionic Naming Practice:  Version 0.4<br>
+  Author: Malcolm Corney<br>
+  <a href="https://github.com/corneym">github.com/corneym</a></p>
+  </em>
+</footer>
+<script>
+	var ENTER_KEY = 'Enter';
+	var COMPOUND_TO_FORMULA = 1;
+	var FORMULA_TO_COMPOUND = 0;
+    var realAnswer;
+	var attemptCounter = 0;
+	var correctCounter = 0;
+	var newQuestion = false;
+	var questionAnswered = false;
+
+	var elements = [];
+	var metals = [];
+	var anions = [];
+	var element;
+	element = {number: 1, name: "hydrogen", symbol: "H", mass: 1.01, charge: 1, ion: "hydrogen"};
+	elements.push(element);
+	// metals.push(element);
+    element = {number: 3, name: "lithium", symbol: "Li", mass: 6.94, charge: 1, ion: "lithium"};
+    elements.push(element);
+    metals.push(element);
+    element = {number: 4, name: "beryllium", symbol: "Be", mass: 9.01, charge: 2, ion: "beryllium"};
+    elements.push(element);
+    metals.push(element);
+    element = {number: 5, name: "boron", symbol: "B", mass: 10.81, charge: 3, ion: "boron"};
+    elements.push(element);
+    metals.push(element);
+    element = {number: 6, name: "carbon", symbol: "C", mass: 12.01, charge: 4, ion: "carbon"};
+    elements.push(element);
+    // metals.push(element);
+    element = {number: 7, name: "nitrogen", symbol: "N", mass: 14.01, charge: -3, ion: "nitride"};
+    elements.push(element);
+    anions.push(element);
+    element = {number: 8, name: "oxygen", symbol: "O", mass: 16.00, charge: -2, ion: "oxide"};
+    elements.push(element);
+    anions.push(element);
+    element = {number: 9, name: "fluorine", symbol: "F", mass: 16.00, charge: -1, ion: "fluoride"};
+    elements.push(element);
+    anions.push(element);
+    element = {number: 11, name: "sodium", symbol: "Na", mass: 22.99, charge: 1, ion: "sodium"};
+    elements.push(element);
+    metals.push(element);
+    element = {number: 12, name: "magnesium", symbol: "Mg", mass: 24.31, charge: 2, ion: "magnesium"};
+    elements.push(element);
+    metals.push(element);
+    element = {number: 13, name: "aluminium", symbol: "Al", mass: 26.98, charge: 3, ion: "aluminium"};
+    elements.push(element);
+    metals.push(element);
+    element = {number: 14, name: "silicon", symbol: "Si", mass: 28.09, charge: 4, ion: "silicon"};
+    elements.push(element);
+    // metals.push(element);
+    element = {number: 15, name: "phosphorous", symbol: "P", mass: 30.97, charge: -3, ion: "phosphide"};
+    elements.push(element);
+    anions.push(element);
+    element = {number: 16, name: "sulfur", symbol: "S", mass: 32.06, charge: -2, ion: "sulfide"};
+    elements.push(element);
+    anions.push(element);
+    element = {number: 17, name: "chlorine", symbol: "Cl", mass: 35.45, charge: -1, ion: "chloride"};
+    elements.push(element);
+    anions.push(element);
+    element = {number: 0, name: "phosphate", symbol: "PO<sub>4</sub>", mass: 94.97, charge: -3, ion: "phosphate", polyatomic: true};
+    anions.push(element);
+    element = {number: 0, name: "sulfate", symbol: "SO<sub>4</sub>", mass: 96.06, charge: -2, ion: "sulfate", polyatomic: true};
+    anions.push(element);
+    element = {number: 0, name: "phosphate", symbol: "NO<sub>3</sub>", mass: 62.01, charge: -1, ion: "nitrate", polyatomic: true};
+    anions.push(element);
+    element = {number: 24, name: "chromium", symbol: "Cr", mass: 52.00, charge: 2, ion: "chromium (II)"};
+    metals.push(element);
+    element = {number: 24, name: "chromium", symbol: "Cr", mass: 52.00, charge: 3, ion: "chromium (III)"};
+    metals.push(element);
+    element = {number: 26, name: "iron", symbol: "Fe", mass: 55.85, charge: 2, ion: "iron (II)"};
+    metals.push(element);
+    element = {number: 26, name: "iron", symbol: "Fe", mass: 55.85, charge: 3, ion: "iron (III)"};
+    metals.push(element);
+    element = {number: 29, name: "copper", symbol: "Cu", mass: 63.55, charge: 1, ion: "copper (I)"};
+    metals.push(element);
+    element = {number: 29, name: "copper", symbol: "Cu", mass: 63.55, charge: 2, ion: "copper (II)"};
+    metals.push(element);
+
+    var answerTextBox = document.getElementById("answerBox");
+    answerTextBox.addEventListener("keyup", function(event) {
+    if (event.key == ENTER_KEY) {
+		event.preventDefault();
+		document.getElementById("checkButton").click();
+	}
+    });
+	
+	function makeQuestion(type, question) {
+		if (type == FORMULA_TO_COMPOUND) {
+			return "What is the name of " +  question + "?";
+		} 
+		return "What is the formula for " +  question + "?";
+	}
+
+	function gcd(a, b) {
+	    while (b != 0) {
+	        let t = b;
+	        b = a % b;
+	        a = t;
+        }
+        return a;
+    }
+
+	function lcm(a, b) {
+	    return a * b / gcd(a, b);
+    }
+
+    function questionGen() {
+        let cation = Math.floor((Math.random() * metals.length));
+        let anion = Math.floor((Math.random() * anions.length));
+        let compoundName = metals[cation].ion + " " + anions[anion].ion;
+        let multiple = lcm(metals[cation].charge, -anions[anion].charge);
+        let cationCount = multiple / metals[cation].charge;
+        let anionCount = multiple / -anions[anion].charge;
+        let formula = metals[cation].symbol;
+		let noMarkUpFormula = metals[cation].symbol;
+        if (cationCount > 1) {
+            formula += "<sub>" + cationCount + "</sub>";
+			noMarkUpFormula += cationCount;
+        }
+        if (anions[anion].polyatomic) {
+            if (anionCount > 1) {
+                formula += "(";
+				noMarkUpFormula += "(";
+            }
+            formula += anions[anion].symbol;
+            noMarkUpFormula += anions[anion].symbol;
+            if (anionCount > 1) {
+                formula += ")";
+                noMarkUpFormula += ")";
+                formula += "<sub>" + anionCount + "</sub>";
+                noMarkUpFormula += anionCount;
+            }
+        } else {
+            formula += anions[anion].symbol;
+            noMarkUpFormula += anions[anion].symbol;
+            if (anionCount > 1) {
+                formula += "<sub>" + anionCount + "</sub>";
+                noMarkUpFormula += anionCount;
+            }
+        }
+		noMarkUpFormula = noMarkUpFormula.replace("<sub>", "").replace("</sub>", "");
+		noMarkUpFormula = noMarkUpFormula.replace("<sub>", "").replace("</sub>", "");
+		
+        // realAnswer = metals[cation].mass * cationCount + anions[anion].mass * anionCount;
+        // realAnswer = Math.round(realAnswer * 100) / 100;
+		if (Math.random() > 0.5) {
+			realAnswer = compoundName;
+			document.getElementById("questionHolder").innerHTML = makeQuestion(FORMULA_TO_COMPOUND, formula);
+		} else {
+			realAnswer = noMarkUpFormula;
+			document.getElementById("questionHolder").innerHTML = makeQuestion(COMPOUND_TO_FORMULA, compoundName);
+		}
+        // console.log(realAnswer);
+
+		document.getElementById("answerBox").focus();
+		newQuestion = true;
+        let newQuestionButton = document.getElementById("nextButton");
+        newQuestionButton.style.display = "none";
+    }
+
+    function checkAnswer() {
+	    let studentAnswer = document.getElementById("answerBox").value;
+		studentAnswer = studentAnswer.trim();
+	    if (studentAnswer != "") {
+            if (newQuestion) {
+                document.getElementById("feedback").innerHTML = makeFeedbackString();
+                attemptCounter++;
+                document.getElementById("progress").innerHTML = makeProgressString();
+                newQuestion = false;
+                let newQuestionButton = document.getElementById("nextButton");
+                if (newQuestionButton.style.display === "none") {
+                    newQuestionButton.style.display = "block";
+                }
+                questionAnswered = true;
+            }
+	    }
+    }
+
+    function nextQuestion() {
+        if (questionAnswered) {
+            document.getElementById("feedback").innerHTML = "";
+            document.getElementById("answerBox").value = "";
+            questionGen();
+            questionAnswered = false;
+        }
+    }
+
+	function makeFeedbackString() {
+        let studentAnswer = document.getElementById("answerBox").value.trim();
+        let comparisonText = "<p>Your Answer: " + studentAnswer + "</p><p></p> Answer: " + realAnswer + "</p>";
+        if (studentAnswer == realAnswer) {
+            comparisonText += "<p>You are correct</p>";
+            correctCounter++;
+        } else {
+            comparisonText += "<p>You are incorrect</p>";
+        }
+        return comparisonText;
+	}
+	
+	function makeProgressString() {
+        return correctCounter + " out of " + attemptCounter + " correct" + " - " + Math.round(correctCounter * 100.0 / attemptCounter) + "%";
+	}
+</script>
+
+</html>

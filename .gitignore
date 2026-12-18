@@ -1,0 +1,11 @@
+# Eclipse workspace metadata
+.metadata/
+
+# Windows
+Thumbs.db
+Desktop.ini
+
+# Temporary files
+*.tmp
+*.bak
+*~

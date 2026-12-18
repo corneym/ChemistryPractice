@@ -1,0 +1,556 @@
+<!--
+Author:  Malcolm Corney
+Date:  08/10/2021
+Version 0.5.0
+Changelog:
+0.4 - included check for enabled/disabled Javascript (14/03/2021)
+0.5 - added tabbed layout for multiple question types (08/10/2021)
+    - began formatting with CSS
+-->
+
+<!doctype html>
+<html class="no-js" lang="en" xml:lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <title>Chemistry - Skills Practice</title>
+  <meta charset="utf-8">
+  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+  <meta content="Chemistry Skills Practice" property="og:title">
+  <meta content="Practice application for basic chemistry skills" property="og:description">
+  <meta content="en_AU" property="og:locale">
+  <meta content="website" property="og:type">
+  <meta
+    content="https://media.istockphoto.com/vectors/chemical-test-tube-pictogram-icon-laboratory-glassware-or-beaker-on-vector-id855195698?k=20&m=855195698&s=612x612&w=0&h=r6vQHmxItfkzoyRVbUrS2FxLdAezbbyBEaqw-MwzRAg="
+    property="og:image">
+  <meta content="#fafafa" name="theme-color">
+  <style>
+    html, body {
+      height: 100%;
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 100%;
+    }
+
+    body {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .main-content {
+      flex: 1 0 auto; /* Prevent Chrome, Opera, and Safari from letting these items shrink to smaller than their content's default minimum size. */
+      padding: 20px;
+    }
+
+    footer {
+      flex-shrink: 0; /* Prevent Chrome, Opera, and Safari from letting these items shrink to smaller than their content's default minimum size. */
+      padding: 10px;
+      /* background: linear-gradient(70deg, #0ebeff, #ffdd40, #ae63e4, #47cf73); */
+	  background: #dddddd
+    }
+
+    footer.indented__small {
+      font-size: small;
+      text-indent: 20px;
+      line-height: 0.7;
+    }
+
+    .tabs {
+      border: 1px solid #cccccc;
+      display: flex;
+    }
+
+    .tabs__sidebar {
+      width: 150px;
+      flex-shrink: 0;
+      background: #cccccc;
+    }
+
+    .tabs__button {
+      display: block;
+      padding: 10px;
+      background: #eeeeee;
+      border: none;
+      width: 100%;
+      outline: none;
+      cursor: pointer;
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 125%;
+    }
+
+    .tabs__button:not(:last-of-type) {
+      border-bottom: 1px solid #cccccc;
+    }
+
+    .tabs__button--active {
+      font-weight: bold;
+      border-right: 2px solid #009879;
+      background: #dddddd;
+    }
+
+    .tabs__content {
+      padding: 15px;
+      font-size: 0.8rem;
+      display: none;
+    }
+
+    .tabs__content--active {
+      display: block;
+    }
+
+    .tabs__content > :first-child {
+      margin-top: 0;
+    }
+
+    .tabs__question {
+      font-size: large;
+    }
+
+    .tabs__question--active {
+      display: block;
+    }
+
+  </style>
+</head>
+
+<noscript>
+  For full functionality of this site it is necessary to enable JavaScript.
+  Here are the <a href="https://www.enable-javascript.com/">
+  instructions how to enable JavaScript in your web browser</a>.
+</noscript>
+
+<body>
+<h1>Chemistry - Skills Practice</h1>
+<div class="main-content">
+  <div class="tabs">
+    <div class="tabs__sidebar">
+      <button class="tabs__button" data-for-tab="1">Element Data</button>
+      <button class="tabs__button" data-for-tab="2">Molar Mass</button>
+      <button class="tabs__button" data-for-tab="3">Ionic Naming</button>
+    </div>
+    <div class="tabs__content" data-tab="1">
+      <h2>Element Data</h2>
+      <strong>Instructions</strong>
+      <div class="tabs__question" data-question="1"></div>
+      <div class="tabs__answersection" data-answersection="1">
+        <input class="check__button" id="checkButton" data-checkbutton="1" onclick="" type="button" value="Check"/>
+        <p><input id="answerBox" placeholder="your answer..." type="text" value=""/></p>
+      </div>
+      <div class="tabs__feedback" data-feedback="1"></div>
+      <div class="tabs__progress" data-progress="1"></div>
+      <div class="next__Button" data-nextButton="1">
+        <p><input id="nextButton" onclick="" type="button" value="Next Question"/></p>
+      </div>
+
+    </div>
+    <div class="tabs__content" data-tab="2">
+      <h2>Molar Mass</h2>
+      <strong>Instructions</strong>
+      <div class="tabs__question" data-question="2"></div>
+      <div class="tabs__answerbox" data-answerbox="2">
+        <button class="check__button" data-checkbutton="3">Check Answer</button>
+        <p><input id="answerBox" placeholder="your answer..." type="text" value=""/></p>
+      </div>
+      <div class="tabs__feedback" data-feedback="2"></div>
+      <div class="tabs__progress" data-progress="2"></div>
+      <div class="next__Button" data-nextButton="2">
+        <p><input id="nextButton" onclick="" type="button" value="Next Question"/></p>
+      </div>
+    </div>
+    <div class="tabs__content" data-tab="3">
+      <h2>Ionic Naming</h2>
+      <strong>Instructions</strong>
+      <div class="tabs__question" data-question="3"></div>
+      <div class="tabs__answerbox" data-answerbox="3">
+        <button class="check__button" data-checkbutton="3">Check Answer</button>
+        <p><input id="answerBox" placeholder="your answer..." type="text" value=""/></p>
+      </div>
+      <div class="tabs__feedback" data-feedback="3"></div>
+      <div class="tabs__progress" data-progress="3"></div>
+      <div class="next__Button" data-nextButton="3">
+        <p><input id="nextButton" onclick="" type="button" value="Next Question"/></p>
+      </div>
+    </div>
+  </div>
+</div>
+</body>
+
+<footer class="indented__small">
+  <p>Chemistry Skills Practice: Version 0.5</p>
+  <p>Author: Malcolm Corney</p>
+  <p><a href="https://github.com/corneym">github.com/corneym</a></p>
+</footer>
+
+<script type="text/javascript">
+  const DEBUG = true;
+  const ELEMENT_DATA = "1";
+  const MOLAR_MASS = "2";
+  const IONIC_NAMING = "3";
+
+  class Score {
+    attempted;
+    correct;
+
+    constructor() {
+      this.attempted = 0;
+      this.correct = 0;
+    }
+
+    incrementAttempts() {
+      this.attempted++;
+    }
+
+    incrementCorrect() {
+      this.correct++;
+    }
+  }
+
+  /**
+   * Stores data about a question
+   */
+  class Question {
+    compound;
+    question;
+    answer;
+
+    constructor() {
+      this.question = "<strong>Question:  </strong>";
+    }
+
+    getQuestion() {
+      return this.question;
+    }
+
+    getAnswer() {
+      return this.answer;
+    }
+  }
+
+  /**
+   * Makes specific questions for element
+   */
+  class ElementQuestion extends Question {
+    constructor() {
+      super();
+      let index = Math.floor((Math.random() * elements.length));
+      while (elements[index].isPolyatomic()) {
+        index = Math.floor((Math.random() * elements.length));
+      }
+      this.element = elements[index];
+      this.question += "What is the atomic mass of " + this.element.getSymbol() + "?";
+      this.answer = this.element.getCharge();
+    }
+  }
+
+  /**
+   * Makes specific questions for ionic naming
+   */
+  class IonicNameQuestion extends Question {
+    constructor() {
+      super();
+      this.compound = new Compound();
+      if (Math.random() > 0.5) {
+        this.question += "What is the name of " + this.compound.getFormula() + "?";
+        this.answer = this.compound.getCompoundName();
+      } else {
+        this.question += "What is the formula for " + this.compound.getCompoundName() + "?";
+        this.answer = this.compound.getNoMarkUpFormula();
+      }
+    }
+  }
+
+  /**
+   * Makes specific questions for molar mass
+   */
+  class MolarMassQuestion extends Question {
+    constructor() {
+      super();
+      this.compound = new Compound();
+      this.question += "What is the molar mass of " + this.compound.getFormula() + "?";
+      this.answer = this.compound.getMolarMass();
+    }
+  }
+
+  /**
+   * Stores data about chemical elements
+   */
+  class Element {
+    constructor(_atomicNumber, _elementName, _symbol, _atomicMass, _charge, _ion, _polyatomic) {
+      this.atomicNumber = _atomicNumber;
+      this.elementName = _elementName;
+      this.symbol = _symbol;
+      this.atomicMass = _atomicMass;
+      this.charge = _charge;
+      this.ion = _ion;
+      this.polyatomic = _polyatomic;
+    }
+
+    getAtomicNumber() {
+      return this.atomicNumber;
+    }
+
+    getAtomicMass() {
+      return this.atomicMass;
+    }
+
+    getElementName() {
+      return this.elementName;
+    }
+
+    getSymbol() {
+      return this.symbol;
+    }
+
+    getIon() {
+      return this.ion;
+    }
+
+    getCharge() {
+      return this.charge;
+    }
+
+    isPolyatomic() {
+      return this.polyatomic;
+    }
+
+    toString() {
+      console.log(`Element ${this.atomicNumber} ${this.elementName} ${this.symbol} weighs ${this.atomicMass}`);
+    }
+  }
+
+  /**
+   * Stores data about a compound
+   */
+  class Compound {
+    compoundName;
+    molarMass;
+    formula;
+    noMarkUpFormula;
+
+    constructor() {
+      let cation = Math.floor((Math.random() * metals.length));
+      let anion = Math.floor((Math.random() * anions.length));
+      this.compoundName = metals[cation].getIon() + " " + anions[anion].getIon();
+      let multiple = lcm(metals[cation].charge, -anions[anion].charge);
+      let cationCount = multiple / metals[cation].charge;
+      let anionCount = multiple / -anions[anion].charge;
+      this.formula = metals[cation].symbol;
+      this.noMarkUpFormula = metals[cation].symbol;
+      if (cationCount > 1) {
+        this.formula += "<sub>" + cationCount + "</sub>";
+        this.noMarkUpFormula += cationCount;
+      }
+      if (anions[anion].polyatomic) {
+        if (anionCount > 1) {
+          this.formula += "(";
+          this.noMarkUpFormula += "(";
+        }
+        this.formula += anions[anion].symbol;
+        this.noMarkUpFormula += anions[anion].symbol;
+        if (anionCount > 1) {
+          this.formula += ")";
+          this.noMarkUpFormula += ")";
+          this.formula += "<sub>" + anionCount + "</sub>";
+          this.noMarkUpFormula += anionCount;
+        }
+      } else {
+        this.formula += anions[anion].symbol;
+        this.noMarkUpFormula += anions[anion].symbol;
+        if (anionCount > 1) {
+          this.formula += "<sub>" + anionCount + "</sub>";
+          this.noMarkUpFormula += anionCount;
+        }
+      }
+      this.noMarkUpFormula = this.noMarkUpFormula.replace("<sub>", "").replace("</sub>", "");
+      this.noMarkUpFormula = this.noMarkUpFormula.replace("<sub>", "").replace("</sub>", "");
+      this.molarMass = metals[cation].getAtomicMass() * cationCount + anions[anion].getAtomicMass() * anionCount;
+      this.molarMass = Math.round(this.molarMass * 100) / 100;
+    }
+
+    getMolarMass() {
+      return this.molarMass;
+    }
+
+    getCompoundName() {
+      return this.compoundName;
+    }
+
+    getFormula() {
+      return this.formula;
+    }
+
+    getNoMarkUpFormula() {
+      return this.noMarkUpFormula;
+    }
+
+    toString() {
+      return (`${this.compoundName} = ${this.formula} - ${this.noMarkUpFormula}`);
+    }
+  }
+
+  let elements = [];
+  let metals = [];
+  let anions = [];
+  let score = new Score();
+
+  document.addEventListener("DOMContentLoaded", () => {
+    console.log("adding event listeners to document");
+    loadData();
+    setupTabs();
+    document.querySelectorAll(".tabs").forEach(tabsContainer => {
+      tabsContainer.querySelector(".tabs__sidebar .tabs__button").click();
+    });
+  });
+
+  function setupTabs() {
+    document.querySelectorAll(".tabs__button").forEach(button => {
+      button.addEventListener("click", () => {
+        let sideBar = button.parentElement;
+        let tabsContainer = sideBar.parentElement;
+        let tabNumber = button.dataset.forTab;
+        let tabToActivate = tabsContainer.querySelector(`.tabs__content[data-tab="${tabNumber}"]`);
+        let questionHolder = tabsContainer.querySelector(`.tabs__question[data-question="${tabNumber}"]`)
+        let answerBoxHolder = tabsContainer.querySelector(`.tabs__question[data-answerbox="${tabNumber}"]`)
+        questionHolder.innerHTML = createQuestion(tabNumber).getQuestion();
+
+        if (DEBUG) {
+          console.log(tabsContainer.children[tabNumber].innerHTML);
+          console.log(tabToActivate);
+        }
+
+
+        sideBar.querySelectorAll(".tabs__button").forEach(button => {
+          button.classList.remove("tabs__button--active");
+        });
+
+        tabsContainer.querySelectorAll(".tabs__content").forEach(button => {
+          button.classList.remove("tabs__content--active");
+        });
+
+        tabsContainer.querySelectorAll(".tabs__question").forEach(button => {
+          button.classList.remove("tabs_question--active");
+        });
+
+        button.classList.add("tabs__button--active");
+        tabToActivate.classList.add("tabs__content--active");
+      });
+    });
+  }
+
+  /**
+   * Loads periodic table data
+   */
+  function loadData() {
+    let element = new Element(1, "hydrogen", "H", 1.01, 1, "hydrogen", false);
+    elements.push(element);
+    element = new Element(3, "lithium", "Li", 6.94, 1, "lithium", false);
+    elements.push(element);
+    element = new Element(4, "beryllium", "Be", 9.01, 2, "beryllium", false);
+    elements.push(element);
+    metals.push(element);
+    element = new Element(6, "carbon", "C", 12.00, 4, "carbide", false);
+    elements.push(element);
+    element = new Element(7, "nitrogen", "N", 14.01, -3, "nitride", false);
+    elements.push(element);
+    element = new Element(8, "oxygen", "O", 16.00, -2, "oxide", false);
+    elements.push(element);
+    element = new Element(11, "sodium", "Na", 22.99, 1, "sodium", false);
+    elements.push(element);
+    metals.push(element);
+    element = new Element(12, "magnesium", "Mg", 24.05, 2, "magnesium", false);
+    elements.push(element);
+    element = new Element(17, "chlorine", "Cl", 35.45, -1, "chloride", false);
+    elements.push(element);
+    element = new Element(5, "boron", "B", 10.81, 3, "boron", false);
+    elements.push(element);
+    metals.push(element);
+    element = new Element(6, "carbon", "C", 12.01, 4, "carbon", false);
+    elements.push(element);
+    element = new Element(7, "nitrogen", "N", 14.01, -3, "nitride", false);
+    elements.push(element);
+    anions.push(element);
+    element = new Element(8, "oxygen", "O", 16.00, -2, "oxide", false);
+    elements.push(element);
+    anions.push(element);
+    element = new Element(9, "fluorine", "F", 16.00, -1, "fluoride", false);
+    elements.push(element);
+    anions.push(element);
+    element = new Element(11, "sodium", "Na", 22.99, 1, "sodium", false);
+    elements.push(element);
+    metals.push(element);
+    element = new Element(12, "magnesium", "Mg", 24.31, 2, "magnesium", false);
+    elements.push(element);
+    metals.push(element);
+    element = new Element(13, "aluminium", "Al", 26.98, 3, "aluminium", false);
+    elements.push(element);
+    metals.push(element);
+    element = new Element(14, "silicon", "Si", 28.09, 4, "silicon", false);
+    elements.push(element);
+    element = new Element(15, "phosphorous", "P", 30.97, -3, "phosphide", false);
+    elements.push(element);
+    anions.push(element);
+    element = new Element(16, "sulfur", "S", 32.06, -2, "sulfide", false);
+    elements.push(element);
+    anions.push(element);
+    element = new Element(17, "chlorine", "Cl", 35.45, -1, "chloride", false);
+    elements.push(element);
+    anions.push(element);
+    element = new Element(0, "phosphate", "PO<sub>4</sub>", 94.97, -3, "phosphate", true);
+    anions.push(element);
+    element = new Element(0, "sulfate", "SO<sub>4</sub>", 96.06, -2, "sulfate", true);
+    anions.push(element);
+    element = new Element(0, "nitrate", "NO<sub>3</sub>", 62.01, -1, "nitrate", true);
+    anions.push(element);
+    element = new Element(24, "chromium", "Cr", 52.00, 2, "chromium (II)", false);
+    metals.push(element);
+    element = new Element(24, "chromium", "Cr", 52.00, 3, "chromium (III)", false);
+    metals.push(element);
+    element = new Element(26, "iron", "Fe", 55.85, 2, "iron (II)", false);
+    metals.push(element);
+    element = new Element(26, "iron", "Fe", 55.85, 3, "iron (III)", false);
+    metals.push(element);
+    element = new Element(29, "copper", "Cu", 63.55, 1, "copper (I)", false);
+    metals.push(element);
+    element = new Element(29, "copper", "Cu", 63.55, 2, "copper (II)", false);
+    metals.push(element);
+  }
+
+  /**
+   * Calculates lowest common multiple of two integers
+   * @param a
+   * @param b
+   * @returns {number}
+   */
+  function lcm(a, b) {
+    return a * b / gcd(a, b);
+  }
+
+  /**
+   * Calculates greatest common denominator of two integers
+   * @param a
+   * @param b
+   * @returns {*}
+   */
+  function gcd(a, b) {
+    while (b != 0) {
+      let t = b;
+      b = a % b;
+      a = t;
+    }
+    return a;
+  }
+
+  function createQuestion(tabNumber) {
+    switch (tabNumber) {
+      case ELEMENT_DATA:
+        return new ElementQuestion();
+      case MOLAR_MASS:
+        return new MolarMassQuestion();
+      case IONIC_NAMING:
+        return new IonicNameQuestion();
+      default:
+        return new Question();
+    }
+  }
+</script>
+
+</html>
+
+

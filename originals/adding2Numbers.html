@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="eng">
+<head><title>Chemistry Stoichiometry Practice</title></head>
+<body onload="questionGen()">
+
+<h2>Chemistry Stoichiometry Practice</h2>
+<div>
+    <span id="questionHolder"></span>
+    <input type="text" id="answerBox" placeholder="your answer..." value=""/>
+    <input type="button" id="checkButton" value="Check" onclick="checkAnswer()" />
+    <input type="button" id="nextButton" value="Next Question" onclick="nextQuestion()" />
+</div>
+<div id="feedback"></div>
+<div id="progress"></div>
+</body>
+
+<script>
+	var ENTER_KEY = 'Enter';
+    var realAnswer;
+	var attemptCounter = 0;
+	var correctCounter = 0;
+	var newQuestion = false;
+	var questionAnswered = false;
+	
+    var answerTextBox = document.getElementById("answerBox");
+    answerTextBox.addEventListener("keyup", function(event) {
+   if (event.key == ENTER_KEY) {
+		event.preventDefault();
+		document.getElementById("checkButton").click();
+		document.getElementById("nextButton").focus();
+	}
+    });
+	
+	function makeQuestion(x, y) {
+		return "What is " + x + " + " + y + "?";
+	}
+
+    function questionGen() {
+        let firstNumber = Math.floor((Math.random() * 10) + 1);
+        let secondNumber = Math.floor((Math.random() * 10) + 1);
+        realAnswer = firstNumber + secondNumber;
+        
+        document.getElementById("questionHolder").innerHTML = makeQuestion(firstNumber, secondNumber);
+		document.getElementById("answerBox").focus();
+		newQuestion = true;
+        let newQuestionButton = document.getElementById("nextButton");
+        newQuestionButton.style.display = "none";
+    }
+
+    function checkAnswer() {
+	    let studentAnswer = document.getElementById("answerBox").value;
+	    if (studentAnswer != "") {
+        if (newQuestion) {
+            document.getElementById("feedback").innerHTML = makeFeedbackString();
+            attemptCounter++;
+            document.getElementById("progress").innerHTML = makeProgressString();
+            newQuestion = false;
+            let newQuestionButton = document.getElementById("nextButton");
+            if (newQuestionButton.style.display === "none") {
+                newQuestionButton.style.display = "block";
+            }
+            questionAnswered = true;
+        }}
+    }
+
+    function nextQuestion() {
+        if (questionAnswered) {
+            document.getElementById("feedback").innerHTML = "";
+            document.getElementById("answerBox").value = "";
+            questionGen();
+            questionAnswered = false;
+        }
+    }
+
+	function makeFeedbackString() {
+        let studentAnswer = document.getElementById("answerBox").value;
+            let comparisonText = "Your Answer: " + studentAnswer + " Answer: " + realAnswer;
+            if (studentAnswer == realAnswer) {
+                comparisonText += " You are correct";
+                correctCounter++;
+            } else {
+                comparisonText += " You are incorrect";
+            }
+            return comparisonText;
+	}
+	
+	function makeProgressString() {
+        return correctCounter + " out of " + attemptCounter + " correct";
+	}
+</script>
+
+</html>
